@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join EnTrain</title>
+<style>
+  :root { --navy:#0B1F3A; --indigo:#2E4BD7; --bg:#F2F2F7; --text:#1B1D23; --muted:#6E6E76; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--text); }
+  .hero { background:var(--navy); color:#fff; padding:56px 24px 40px; text-align:center; }
+  .hero h1 { margin:0 0 8px; font-size:34px; font-weight:800; letter-spacing:-0.5px; }
+  .hero p { margin:0; font-size:16px; opacity:0.85; }
+  .card { background:#fff; border-radius:20px; margin:-20px auto 24px; max-width:420px; width:calc(100% - 32px); padding:28px 24px; box-shadow:0 4px 24px rgba(11,31,58,0.08); text-align:center; }
+  .card h2 { margin:0 0 10px; font-size:20px; }
+  .card p { margin:0 0 20px; font-size:15px; line-height:1.5; color:var(--muted); }
+  .btn { display:block; width:100%; padding:14px 16px; border-radius:999px; font-size:16px; font-weight:600; text-decoration:none; margin-bottom:12px; }
+  .btn-primary { background:var(--indigo); color:#fff; }
+  .btn-secondary { background:#E9E9EE; color:var(--text); }
+  .fine { font-size:12.5px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <h1>EnTrain</h1>
+    <p>Your train travel log — every journey, mapped.</p>
+  </div>
+  <div class="card">
+    <h2 id="headline">You've been invited</h2>
+    <p>EnTrain logs your train and metro journeys — upload a ticket photo or enter a trip manually, and it builds your travel history with route maps, distances and insights. Like the flight-tracking apps, but for trains.</p>
+    <a class="btn btn-primary" id="installBtn" href="https://expo.dev/artifacts/eas/BEKkJtz5R-JdE_w2YCZiPAFRHyRYrLYyzMg4kVE8aH0.apk">Install EnTrain for Android</a>
+    <a class="btn btn-secondary" id="openBtn" href="#">Already have EnTrain? Open the app</a>
+    <p class="fine" id="hint"></p>
+  </div>
+<script>
+  // The username is the last path segment: /invite/<username>
+  var parts = window.location.pathname.split('/').filter(Boolean);
+  var username = (parts.length ? parts[parts.length - 1] : '').replace(/[^A-Za-z0-9_]/g, '');
+  if (username) {
+    document.getElementById('headline').textContent = '@' + username + ' invited you to EnTrain';
+    document.getElementById('openBtn').href = 'entrain://invite/' + username;
+    document.getElementById('hint').textContent =
+      'After you install and sign up, open this link again — or search for @' + username +
+      ' in the Friends tab — to add them as a friend.';
+    document.title = 'Join @' + username + ' on EnTrain';
+  }
+</script>
+</body>
+</html>

@@ -44,6 +44,15 @@
       ' in the Friends tab — to add them as a friend.';
     document.title = 'Join @' + username + ' on EnTrain';
   }
+  // The Install button always targets the newest build: build.json (kept
+  // current on this site) names the current APK. The href above is only a
+  // fallback for when the fetch fails.
+  fetch('/build.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (b) {
+      if (b && b.apk) document.getElementById('installBtn').href = b.apk;
+    })
+    .catch(function () {});
 </script>
 </body>
 </html>
